@@ -1,0 +1,7 @@
+﻿  main.c
+  SerialPort.c
+  正在生成代码
+  Previous IPDB not found, fall back to full compilation.
+  All 13 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+  已完成代码的生成
+  Project1.vcxproj -> E:\MCU Code\10-1DS1302时钟(串口报文设置时间)\串口发送时间上位机程序\Project1\x64\Release\Project1.exe
