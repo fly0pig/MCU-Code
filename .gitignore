@@ -60,5 +60,10 @@ Thumbs.db
 .vscode/
 .eide/
 Debug/
-
+# 忽略 Visual Studio 的临时缓存文件
+.vs/
+*.ipch
+*.obj
+*.pdb
+*.ilk
 
