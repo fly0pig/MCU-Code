@@ -5,7 +5,7 @@
 #include <MATH.H>
 float temperature; // 定义全局变量存储温度值
 
-void Delay1000ms(void)	//@11.0592MHz
+void Delay1000ms(void)	//延时1秒
 {
 	unsigned char data i, j, k;
 
@@ -23,6 +23,8 @@ void Delay1000ms(void)	//@11.0592MHz
 
 
 // 显示温度值的函数
+//PointLocation: 小数点位置，范围：1~4
+//temperature: 温度值，范围：-99.999~99.999
 void Thermometer(int PointLocation, float temperature)
 {
     if (PointLocation < 0 || PointLocation > 4)
@@ -47,17 +49,17 @@ void Thermometer(int PointLocation, float temperature)
 void main(void)
 {
    
-    LCD_Init();
-    LCD_ShowString(1, 1, "Temperature: ");
-    DS18B20_Init();
-    DS18B20_ConvertTemperature();
+    LCD_Init();// 初始化 LCD1602
+    LCD_ShowString(1, 1, "Temperature: ");// 显示温度提示信息
+    DS18B20_Init();// 初始化 DS18B20 温度传感器
+    DS18B20_ConvertTemperature();// 启动温度转换
     Delay1000ms(); // 延时 1 秒，等待系统稳定
    
 
     while (1)
     {
-        DS18B20_ConvertTemperature();
-        temperature = DS18B20_ReadTemperature();
-        Thermometer(4, temperature);
+        DS18B20_ConvertTemperature();// 启动温度转换
+        temperature = DS18B20_ReadTemperature();// 读取温度值
+        Thermometer(4, temperature);// 显示温度值，保留 4 位小数
     }
 }

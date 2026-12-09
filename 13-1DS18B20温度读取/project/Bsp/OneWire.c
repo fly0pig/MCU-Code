@@ -62,6 +62,7 @@ unsigned char OneWire_Init(void)
 {
 
     unsigned char AckBit;
+    EA = 0;//关闭中断
     OneWire_DQ = 1; // 拉高数据线
     _nop_();
     _nop_();
@@ -72,24 +73,26 @@ unsigned char OneWire_Init(void)
     AckBit = OneWire_DQ; // 读取应答信号
     Delay500us();        // 延时 500us
     return AckBit;       // 返回应答信号，0 表示有应答，1 表示无应答
+    EA = 1;//开启中断
 }
 
 // 写入一个位到 OneWire 总线
 void OneWire_WriteBit(unsigned char Bit)
 {
-   
+    EA = 0;//关闭中断
     OneWire_DQ = 0; // 拉低数据线，开始写入
     Delay10us();        // 延时约 10us
     OneWire_DQ = Bit; // 写入数据位
     Delay50us();        // 延时约 50us
     OneWire_DQ = 1; // 释放数据线
-
+    EA = 1;//开启中断
 }
 
 // 从 OneWire 总线读取一个位
 unsigned char OneWire_ReadBit(void)
 {
     unsigned char data  Bit;
+    EA = 0;//关闭中断
     OneWire_DQ = 0; // 拉低数据线，开始读取
     Delay5us();         // 延时约 5us
     OneWire_DQ = 1; // 释放数据线
@@ -97,6 +100,7 @@ unsigned char OneWire_ReadBit(void)
     Bit = OneWire_DQ; // 读取数据位
    Delay50us();        // 延时约 50us
     return Bit;       // 返回读取到的数据位
+    EA = 1;//开启中断
 }
 // 写入一个字节到 OneWire 总线
 void OneWire_WriteByte(unsigned char Byte)
