@@ -103,7 +103,11 @@ void Timer0_ISR(void) interrupt 1
         Flag_1s = 1; // 通知主函数：1秒到了
     }
 
-    SevenSeg_Scan_Step(); // 新增：动态扫描数码管的每一步
+    // ★ 核心：只有当主函数调用了 SevenSeg_Init() 后，才执行刷新
+    if (is_seg_enabled)
+    {
+        SevenSeg_Scan_Step();
+    }
 }
 
 /*========================================================
@@ -125,5 +129,6 @@ void Delay(unsigned int ms)
     DelayCount = ms + 1;
 
     // 死等，直到中断把 DelayCount 减到 0
-    while (DelayCount > 0);
+    while (DelayCount > 0)
+        ;
 }
