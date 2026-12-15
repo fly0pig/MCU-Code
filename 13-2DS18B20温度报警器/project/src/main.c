@@ -241,7 +241,7 @@ void main(void)
             if (flage == 0) {
                 LCD_ShowString(1, 14, "   ");
             }
-            Buzzer = 1; 
+            Buzzer = 0; 
             
            Delay_Soft_ms(100);
             
